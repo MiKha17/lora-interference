@@ -1,0 +1,97 @@
+{
+  "model": "FacebookAI/roberta-base",
+  "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+  "tasks": [
+    "fiction",
+    "government",
+    "telephone",
+    "travel",
+    "slate",
+    "snli",
+    "anli",
+    "sst2",
+    "qqp",
+    "qnli",
+    "cola",
+    "mrpc"
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "data_seed": 381,
+  "max_length": 256,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "head_epochs": 10,
+  "head_lr": 0.001,
+  "head_batch": 256,
+  "adapter_epochs": 10,
+  "adapter_lr": 0.0001,
+  "train_batch": 64,
+  "eval_batch": 64,
+  "patience": 2,
+  "min_epochs": 3,
+  "weight_decay": 0.01,
+  "large": {
+    "head": 5000,
+    "train": 60000,
+    "validation": 1024,
+    "calibration": 1024,
+    "heldout": 800
+  },
+  "cola": {
+    "head": 2000,
+    "train": 5000,
+    "validation": 512,
+    "calibration": 512,
+    "heldout": 800
+  },
+  "mrpc": {
+    "head": 1000,
+    "train": 2000,
+    "validation": 320,
+    "calibration": 320,
+    "heldout": 400
+  },
+  "calibration_sizes": [
+    16,
+    64,
+    256,
+    512,
+    1024
+  ],
+  "calibration_repeats": 3,
+  "exact_n": 256,
+  "exact_sizes": [
+    16,
+    64,
+    256
+  ],
+  "geometry_batch": 16,
+  "hvp_batch": 8,
+  "lambdas": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "multi_lambdas": [
+    0.25,
+    1.0
+  ],
+  "multi_sizes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    23
+  ],
+  "multi_per_size": 20,
+  "control_per_size": 2,
+  "diagnostic_pairs_per_receiver": 2,
+  "distribution_pairs_per_receiver": 2,
+  "bootstrap_repeats": 1000
+}
